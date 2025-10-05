@@ -5,20 +5,38 @@ import java.util.Random;
 
 public class Deck {
 
-    ArrayList<Cartas> Cartas;
+    private ArrayList<Cartas> Cartas;
 
     public Deck() {
         this.Cartas = new ArrayList<>();
     }
+    
+    public void embaralhar() {
+        ArrayList<Cartas> DeckTemporario = new ArrayList<>();
+        Random random = new Random();
 
+        // Primeiro, copia todas as cartas para o deck temporário
+        DeckTemporario.addAll(this.Cartas);
+
+        // Limpa o deck original
+        this.Cartas.clear();
+
+        // Embaralha transferindo cartas aleatórias do temporário para o original
+        while (!DeckTemporario.isEmpty()) {
+            int randomCartaIndex = random.nextInt(DeckTemporario.size());
+            this.Cartas.add(DeckTemporario.get(randomCartaIndex));
+            DeckTemporario.remove(randomCartaIndex);
+        }
+    }
+    
+    /*
     public void embaralhar(){
         ArrayList<Cartas>DeckTemporario = new ArrayList<>();
         Random random = new Random();
         int randomCartaindex = 0;
-        final int tamanhooriginaldeck = this.Cartas.size(); //talvez nao funcione
-        for (int i = 0; i < tamanhooriginaldeck; i++) {
+        for (int i = 0; i < this.Cartas.size(); i++) {
             //gera index de carta aleatoria e coloca no deck temporario
-            randomCartaindex =random.nextInt((this.Cartas.size()-1 - 0)+1)+0;
+            randomCartaindex = random.nextInt((this.Cartas.size()-1 - 0)+1)+0;
             DeckTemporario.add(this.Cartas.get(randomCartaindex));
             //remover carta colocada no decktemporario do deck original
             this.Cartas.remove(randomCartaindex);
@@ -26,6 +44,7 @@ public class Deck {
         }
         this.Cartas = DeckTemporario;
     }
+    */
 
     public void criarDeckInteiro() {
         //gerar cartas
@@ -59,6 +78,8 @@ return  ListaCartas;
 
     public void pegarCarta(Deck vindoDe){
         this.Cartas.add(vindoDe.getCarta(0));
+        //erro de embralhamento tava aqui, já que ele não tirava a carta depois que pegava
+        vindoDe.removerCartas(0);
     }
 
     public int tamanhoDeck(){
